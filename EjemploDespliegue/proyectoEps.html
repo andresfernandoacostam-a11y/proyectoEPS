@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard EPS</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f4f6f9;
+    }
+    h1 {
+        text-align: center;
+    }
+    .container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .kpi {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+    }
+    .kpi div {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        width: 22%;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>📊 Dashboard EPS</h1>
+
+<div class="kpi">
+    <div><h3>455,354</h3><p>Total Afiliados</p></div>
+    <div><h3>188,947</h3><p>Tunja</p></div>
+    <div><h3>134,081</h3><p>Duitama</p></div>
+    <div><h3>132,326</h3><p>Sogamoso</p></div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Afiliados por Ciudad</h3>
+        <canvas id="ciudadChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Participación por EPS</h3>
+        <canvas id="epsChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Distribución por Régimen</h3>
+        <canvas id="regimenChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>EPS por Ciudad</h3>
+        <canvas id="stackedChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+
+// Datos
+const ciudades = ["Duitama", "Sogamoso", "Tunja"];
+const ciudadData = [134081, 132326, 188947];
+
+const epsLabels = ["Nueva EPS", "Sanitas", "Famisanar", "Compensar"];
+const epsData = [225103, 94865, 90503, 44513];
+
+const regimenLabels = ["Contributivo", "Subsidiado"];
+const regimenData = [227512, 227842];
+
+// EPS por ciudad
+const stackedData = {
+    labels: ciudades,
+    datasets: [
+        {
+            label: "Nueva EPS",
+            data: [55647, 84434, 85022],
+        },
+        {
+            label: "Sanitas",
+            data: [36246, 11380, 47239],
+        },
+        {
+            label: "Famisanar",
+            data: [28724, 20579, 41570],
+        },
+        {
+            label: "Compensar",
+            data: [13464, 15933, 15116],
+        }
+    ]
+};
+
+// Gráfico ciudades
+new Chart(document.getElementById("ciudadChart"), {
+    type: "bar",
+    data: {
+        labels: ciudades,
+        datasets: [{
+            label: "Afiliados",
+            data: ciudadData
+        }]
+    }
+});
+
+// Gráfico EPS
+new Chart(document.getElementById("epsChart"), {
+    type: "pie",
+    data: {
+        labels: epsLabels,
+        datasets: [{
+            data: epsData
+        }]
+    }
+});
+
+// Régimen
+new Chart(document.getElementById("regimenChart"), {
+    type: "doughnut",
+    data: {
+        labels: regimenLabels,
+        datasets: [{
+            data: regimenData
+        }]
+    }
+});
+
+// Stacked
+new Chart(document.getElementById("stackedChart"), {
+    type: "bar",
+    data: stackedData,
+    options: {
+        responsive: true,
+        plugins: {
+            title: {
+                display: false
+            }
+        },
+        scales: {
+            x: { stacked: true },
+            y: { stacked: true }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

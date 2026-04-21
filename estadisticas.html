@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadisticas</title>
+</head>
+<body>
+    <h1>Texto grande</h1>
+    <h2>Texto mediano</h2>
+    <h3>Texto pequeño</h3>
+    <table>
+        <thead>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Genero</th>
+        </thead>
+        </tbody id="cuerpo-tabla">
+            
+        </tbody>
+    </table>
+    <div>
+  <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let nombres = []
+        let nombres = []
+        async function obtenerDatos() {
+            const respuesta = await fetch("http://127.0.0.1:5000/listadoPersonas");
+            console.log(respuesta);
+            const datos = await respuesta.json();
+            console.log(datos);
+            cuerpoTabla = document.getElementById("cuerpo-tabla");
+            datos.forEach(persona =>{
+                fila = document.createElement("tr");
+                fila.innerHTML = `<td>${persona.nombre}</td>
+                <td>${persona.edad}</td><td>${persona.genero}</td>`;
+                 
+                cuerpoTabla.appendChild(fila);          
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded",obtenerDatos); 
+    </script>
+</body>
+</html>
